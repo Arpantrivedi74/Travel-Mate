@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swiss Alps Discovery · TravelMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Login link -->
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    <!-- User name + dropdown -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header>
+
+
+
+<section class="hero hero-small">
+  <img class="hero-img"
+       src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0a/fc/9d/55.jpg"
+       alt="Swiss Alps">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="title">Swiss Alps Discovery</h1>
+    <p class="subtitle">Snowy peaks, scenic trains, lakes, and unforgettable mountain views.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="details-grid">
+
+      <div class="card padded">
+        <h2 class="section-title">Quick Overview</h2>
+        <p class="card-text">
+          Explore Switzerland’s most iconic alpine destinations including Zurich,
+          Interlaken, Lucerne, and Mount Titlis. Perfect for nature lovers,
+          honeymooners, and photographers.
+        </p>
+
+        <h3 class="card-title">Best Time to Visit</h3>
+        <p class="card-text">
+          May to September (green landscapes) or December to February (snow).
+        </p>
+
+        <h3 class="card-title">Top Experiences</h3>
+        <ul class="list">
+          <li>Mount Titlis & snow activities</li>
+          <li>Scenic train journeys</li>
+          <li>Lake Lucerne cruise</li>
+          <li>Interlaken adventure sports</li>
+        </ul>
+
+        <div class="action-buttons">
+          <a class="btn btn-primary"
+             href="booking.html"
+             onclick="localStorage.setItem('selectedDestination','Swiss Alps Discovery')">
+            Book Swiss Alps Trip
+          </a>
+
+          <a class="btn btn-outline" href="destinations.html">
+            ← Back to Destinations
+          </a>
+        </div>
+      </div>
+
+      <div class="card padded">
+        <h2 class="section-title">Travel Tips</h2>
+        <ul class="list">
+          <li>Carry warm layers even in summer.</li>
+          <li>Book mountain excursions in advance.</li>
+          <li>Use Swiss Travel Pass for convenience.</li>
+          <li>Wear comfortable walking shoes.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<script src="script.js"></script>
+
+<!-- LOGIN STATE SCRIPT -->
+
+</body>
+</html>

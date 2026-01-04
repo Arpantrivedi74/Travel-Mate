@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login · TravelMate</title>
+
+<link rel="stylesheet" href="./styles.css?v=12" />
+
+<style>
+/* Password strength meter */
+.strength-meter {
+  width: 100%;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.strength-bar {
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.strength-weak { background: #dc2626; }
+.strength-medium { background: #f59e0b; }
+.strength-strong { background: #16a34a; }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER (Code 2 text + layout) -->
+<header class="site-header">
+  <a class="brand" href="./index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="./index.html">Home</a>
+    <a class="nav-link" href="./destinations.html">Destinations</a>
+    <a class="nav-link" href="./Why us.html">Why Us</a>
+    <a class="nav-link btn-ghost" href="./booking.html">Booking</a>
+    <a class="nav-link active" aria-current="page" href="./login.html">Login</a>
+  </nav>
+
+  <a class="btn" href="./booking.html">Plan a trip</a>
+</header>
+
+<!-- MAIN -->
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">Sign in to TravelMate</h1>
+    <p class="page-subtitle">Access your saved trips and inquiries.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="auth-layout card">
+
+      <!-- LEFT PANEL -->
+      <aside class="auth-side" aria-hidden="true">
+        <div class="auth-overlay">
+          <h3>Travel smarter.</h3>
+          <p>Handpicked destinations, transparent pricing, real people.</p>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL -->
+      <div class="auth-pane padded">
+
+        <div class="auth-head">
+          <div class="logo-pill">✈️</div>
+          <div>
+            <h2 class="auth-title">Welcome back</h2>
+            <p class="auth-sub">Use your email to continue</p>
+          </div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="form" novalidate>
+
+          <div class="input-group">
+            <label>Email</label>
+            <input id="email" type="email" class="input"
+              placeholder="you@example.com" autocomplete="email" required />
+            <small class="field-hint">Enter a valid email address.</small>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+
+            <div class="password-row">
+              <input id="password" type="password" class="input"
+                placeholder="••••••••" autocomplete="current-password" required />
+              <button class="btn-eye" type="button">👁️</button>
+            </div>
+
+            <!-- Strength meter -->
+            <div class="strength-meter">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <small id="strengthText" class="field-hint">Password strength</small>
+
+            <div class="auth-row">
+              <label class="check">
+                <input type="checkbox" id="remember" />
+                <span>Remember me</span>
+              </label>
+              <a class="link-muted" href="#">Forgot password?</a>
+            </div>
+          </div>
+
+          <button type="submit" class="btn submit">Sign in</button>
+          <p id="loginMsg" class="hint" style="display:none;"></p>
+
+          <div class="divider"><span>or</span></div>
+
+          <!-- Google button (UI only) -->
+          <button type="button" class="btn btn-ghost-full">
+            Continue with Google
+          </button>
+
+          <p class="tos">
+            By continuing, you agree to our
+            <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+          </p>
+
+        </form>
+
+        <div class="help-links">
+          <span>New to TravelMate?</span>
+          <a href="./booking.html">Create an inquiry</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<!-- SCRIPT -->
+<script>
+const API_BASE = "http://localhost:5000";
+
+/* Year */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Redirect if already logged in */
+if (localStorage.getItem("isLoggedIn") === "true") {
+  window.location.href = "./index.html";
+}
+
+/* Password strength */
+const password = document.getElementById("password");
+const strengthBar = document.getElementById("strengthBar");
+const strengthText = document.getElementById("strengthText");
+
+password.addEventListener("input", () => {
+  const v = password.value;
+  let s = 0;
+
+  if (v.length >= 6) s++;
+  if (/[A-Z]/.test(v)) s++;
+  if (/[0-9]/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+
+  strengthBar.className = "strength-bar";
+
+  if (s <= 1) {
+    strengthBar.style.width = "33%";
+    strengthBar.classList.add("strength-weak");
+    strengthText.textContent = "Weak password";
+  } else if (s <= 3) {
+    strengthBar.style.width = "66%";
+    strengthBar.classList.add("strength-medium");
+    strengthText.textContent = "Medium password";
+  } else {
+    strengthBar.style.width = "100%";
+    strengthBar.classList.add("strength-strong");
+    strengthText.textContent = "Strong password";
+  }
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const passwordVal = password.value.trim();
+  const msg = document.getElementById("loginMsg");
+
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password: passwordVal })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      msg.style.display = "block";
+      msg.style.color = "red";
+      msg.textContent = data.message || "Login failed";
+      return;
+    }
+
+    /* Save login state */
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("userEmail", email);
+
+    window.location.href = "./index.html";
+
+  } catch (err) {
+    msg.style.display = "block";
+    msg.style.color = "red";
+    msg.textContent = "Server error. Try again later.";
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking · TravelMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Login link -->
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    <!-- User name + dropdown -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header>
+
+
+
+<main>
+  <!-- Creative top banner -->
+  <section class="booking-hero">
+    <div class="container booking-hero-inner">
+      <div>
+        <p class="chip">✨ Fast Inquiry · 2 minutes</p>
+        <h1 class="booking-title">Plan your next trip with TravelMate</h1>
+        <p class="booking-subtitle">
+          Tell us your destination and dates — we’ll craft a personalized itinerary and share best prices.
+        </p>
+
+        <div class="booking-badges">
+          <span class="badge">No hidden charges</span>
+          <span class="badge">Verified partners</span>
+          <span class="badge">Support on WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="booking-side-card">
+        <h3>What you’ll get</h3>
+        <ul>
+          <li>✅ Day-wise itinerary</li>
+          <li>✅ Hotel + transport suggestions</li>
+          <li>✅ Clear inclusions/exclusions</li>
+          <li>✅ Custom budget options</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="booking-wrap">
+
+        <!-- FORM -->
+        <form id="bookingForm" class="booking-card" novalidate>
+          <div class="booking-card-head">
+            <div class="icon-pill">🧳</div>
+            <div>
+              <h2>Trip Inquiry</h2>
+              <p>Fill details carefully. Fields are validated automatically.</p>
+            </div>
+          </div>
+
+          <div class="booking-grid">
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" class="input" type="text" />
+              <small class="err" id="errName"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" class="input" type="email" />
+              <small class="err" id="errEmail"></small>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" class="input" type="tel" />
+              <small class="err" id="errPhone"></small>
+            </div>
+
+            <div class="field">
+              <label for="people">Travelers</label>
+              <input id="people" class="input" type="number" min="1" />
+            </div>
+
+            <div class="field full">
+              <label for="dest">Destination</label>
+              <input id="dest" class="input" type="text" />
+              <small class="err" id="errDest"></small>
+            </div>
+
+            <div class="field">
+              <label for="start">Start date</label>
+              <input id="start" class="input" type="date" />
+              <small class="err" id="errStart"></small>
+            </div>
+
+            <div class="field">
+              <label for="end">End date</label>
+              <input id="end" class="input" type="date" />
+              <small class="err" id="errEnd"></small>
+            </div>
+
+            <div class="field full">
+              <label for="notes">Preferences</label>
+              <textarea id="notes" class="input"></textarea>
+            </div>
+          </div>
+
+          <button class="btn submit-btn" type="submit">Submit inquiry</button>
+          <p id="bookingMsg" class="booking-msg" style="display:none;"></p>
+        </form>
+
+        <!-- HELP -->
+        <aside class="booking-help card padded">
+          <h3>Need help?</h3>
+          <p class="muted">Prefer a quick call? Share your number and we’ll connect.</p>
+
+          <div class="help-box">
+            <p><strong>📞 Phone:</strong> +91 90000 00000</p>
+            <p><strong>✉️ Email:</strong> support@travelmate.com</p>
+            <p><strong>📍 Office:</strong> KIET, Ghaziabad (Demo)</p>
+          </div>
+
+          <a class="btn ghost-btn" href="payment.html">Go to Payment</a>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<script src="script.js"></script>
+
+
+
+</body>
+</html>

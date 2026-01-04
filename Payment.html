@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment · TravelMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Login link -->
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    <!-- User name + dropdown -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header>
+
+
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Secure Payment</h1>
+      <p class="page-subtitle">
+        Complete your payment securely. (Demo only, no real gateway)
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-narrow">
+
+      <div class="card padded">
+        <h2>Trip summary</h2>
+        <p class="modal-meta">Destination: <span id="payDest">Custom Trip</span></p>
+        <p class="modal-meta">Amount: <span id="payAmount">₹0</span></p>
+      </div>
+
+      <form id="paymentForm" class="form card padded" style="margin-top:16px;">
+        <div class="field">
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" type="number" class="input" min="1" placeholder="65000" />
+        </div>
+
+        <div class="field">
+          <label for="cardName">Name on card</label>
+          <input id="cardName" type="text" class="input" placeholder="Ayush Singh" />
+        </div>
+
+        <div class="field">
+          <label for="cardNumber">Card number</label>
+          <input id="cardNumber" type="text" class="input" maxlength="16" placeholder="1111222233334444" />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cardExpiry">Expiry (MM/YY)</label>
+            <input id="cardExpiry" type="text" class="input" placeholder="08/27" />
+          </div>
+          <div class="field">
+            <label for="cardCvv">CVV</label>
+            <input id="cardCvv" type="password" class="input" maxlength="3" placeholder="123" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn primary full-width">
+          Pay now
+        </button>
+        <p id="paymentMsg" class="hint" style="display:none;"></p>
+      </form>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

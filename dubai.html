@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dubai Getaway · TravelMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Login link -->
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    <!-- User name + dropdown -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header>
+
+
+<section class="hero hero-small">
+  <img class="hero-img"
+       src="https://images.squarespace-cdn.com/content/v1/5adf25b575f9ee4695083a1a/1696938574006-F27O0TN99ZISDE7IU0VX/image-asset.jpeg"
+       alt="Dubai">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="title">Dubai Getaway</h1>
+    <p class="subtitle">Luxury stays, desert safaris, iconic skyscrapers, and shopping.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="details-grid">
+
+      <div class="card padded">
+        <h2 class="section-title">Quick Overview</h2>
+        <p class="card-text">
+          Dubai is a perfect destination for short luxury trips.
+          Experience Burj Khalifa, desert safari, dhow cruises,
+          world-class shopping, and modern architecture.
+        </p>
+
+        <h3 class="card-title">Best Time to Visit</h3>
+        <p class="card-text">November to March (pleasant weather).</p>
+
+        <h3 class="card-title">Top Experiences</h3>
+        <ul class="list">
+          <li>Burj Khalifa observation deck</li>
+          <li>Desert safari & dune bashing</li>
+          <li>Dhow cruise dinner</li>
+          <li>Luxury malls & souks</li>
+        </ul>
+
+        <div class="action-buttons">
+          <a class="btn btn-primary"
+             href="booking.html"
+             onclick="localStorage.setItem('selectedDestination','Dubai Getaway')">
+            Book Dubai Trip
+          </a>
+          <a class="btn btn-outline" href="destinations.html">
+            ← Back to Destinations
+          </a>
+        </div>
+      </div>
+
+      <div class="card padded">
+        <h2 class="section-title">Travel Tips</h2>
+        <ul class="list">
+          <li>Dress modestly in public places.</li>
+          <li>Carry sunscreen & sunglasses.</li>
+          <li>Use metro & taxis for travel.</li>
+          <li>Book attractions early in peak season.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<script src="script.js"></script>
+
+
+
+</body>
+</html>

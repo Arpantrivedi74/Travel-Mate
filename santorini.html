@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Santorini, Greece · TravelMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Login link -->
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    <!-- User name + dropdown -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header>
+
+
+
+<section class="hero hero-small">
+  <img class="hero-img"
+       src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=2000&auto=format&fit=crop&q=60"
+       alt="Santorini">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="title">Santorini, Greece</h1>
+    <p class="subtitle">Whitewashed villages, blue domes, and sunsets over the Aegean Sea.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="details-grid">
+
+      <!-- Left Card -->
+      <div class="card padded">
+        <h2 class="section-title">Quick Overview</h2>
+        <p class="card-text">
+          Santorini is famous for its dramatic cliffside villages, stunning caldera views,
+          volcanic beaches, and unforgettable sunsets. It is a dream destination for couples
+          and luxury travelers.
+        </p>
+
+        <h3 class="card-title">Best Time to Visit</h3>
+        <p class="card-text">May to October (warm weather and clear sea views).</p>
+
+        <h3 class="card-title">Top Experiences</h3>
+        <ul class="list">
+          <li>Sunset views in Oia village</li>
+          <li>Caldera boat tour & hot springs</li>
+          <li>Black and red sand beaches</li>
+          <li>Greek cuisine & seaside cafés</li>
+        </ul>
+
+        <div class="action-buttons">
+          <a class="btn btn-primary"
+             href="./booking.html"
+             onclick="localStorage.setItem('selectedDestination','Santorini, Greece')">
+            Book Santorini Trip
+          </a>
+
+          <a class="btn btn-outline" href="./destinations.html">
+            ← Back to Destinations
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="card padded">
+        <h2 class="section-title">Travel Tips</h2>
+        <ul class="list">
+          <li>Wear comfortable shoes (many steps and slopes).</li>
+          <li>Book sunset spots early during peak season.</li>
+          <li>Carry a light jacket for evenings.</li>
+          <li>Try local Greek desserts and wine.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

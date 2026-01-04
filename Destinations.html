@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Destinations · TravelMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<!-- <header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header> -->
+<header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Login link -->
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    <!-- Logged-in user -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header>
+
+
+
+
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="page-hero page-hero--bg">
+  <div class="container">
+    <h1 class="page-title">Top Destinations</h1>
+    <p class="page-subtitle">
+      Explore our most loved trips. View details or book instantly.
+    </p>
+
+    <div class="dest-toolbar">
+      <div class="dest-search">
+        <input id="destSearch" class="input" type="text"
+          placeholder="Search destination (e.g., Bali, Paris, Dubai)..." />
+      </div>
+
+      <div class="dest-filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="beach">Beach</button>
+        <button class="chip" data-filter="city">City</button>
+        <button class="chip" data-filter="mountain">Mountain</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTINATIONS ================= -->
+<section class="section">
+  <div class="container">
+    <div class="grid-3">
+
+      <!-- Bali -->
+      <article class="card destination-card" data-type="beach" data-name="Bali" data-location="Indonesia">
+        <div class="card-img" style="background-image:url('https://plus.unsplash.com/premium_photo-1669317566483-d3327adeda10?w=1400&auto=format&fit=crop&q=60');">
+          <span class="badge">Top Pick</span>
+        </div>
+        <div class="card-body">
+          <h3>Bali, Indonesia</h3>
+          <p>Temple sunsets, rice terraces, beaches, and peaceful island vibes.</p>
+          <div class="meta-row">
+            <span class="meta-pill">⏱ 5N/6D</span>
+            <span class="meta-pill">💰 ₹65k</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn small" href="bali.html">View details</a>
+            <a class="btn ghost small" href="booking.html"
+              onclick="localStorage.setItem('selectedDestination','Bali, Indonesia')">
+              Book now
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Paris -->
+      <article class="card destination-card" data-type="city" data-name="Paris" data-location="France">
+        <div class="card-img" style="background-image:url('https://plus.unsplash.com/premium_photo-1661919210043-fd847a58522d?w=1400&auto=format&fit=crop&q=60');">
+          <span class="badge">Romantic</span>
+        </div>
+        <div class="card-body">
+          <h3>Paris, France</h3>
+          <p>Art, fashion, cafés, and the romance of the City of Light.</p>
+          <div class="meta-row">
+            <span class="meta-pill">⏱ 4N/5D</span>
+            <span class="meta-pill">💰 ₹110k</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn small" href="paris.html">View details</a>
+            <a class="btn ghost small" href="booking.html"
+              onclick="localStorage.setItem('selectedDestination','Paris, France')">
+              Book now
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Santorini -->
+      <article class="card destination-card" data-type="beach" data-name="Santorini" data-location="Greece">
+        <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=1400&auto=format&fit=crop&q=60');">
+          <span class="badge">Sunsets</span>
+        </div>
+        <div class="card-body">
+          <h3>Santorini, Greece</h3>
+          <p>Whitewashed villages and unforgettable Aegean sunsets.</p>
+          <div class="meta-row">
+            <span class="meta-pill">⏱ 4N/5D</span>
+            <span class="meta-pill">💰 ₹125k</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn small" href="santorini.html">View details</a>
+            <a class="btn ghost small" href="booking.html"
+              onclick="localStorage.setItem('selectedDestination','Santorini, Greece')">
+              Book now
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Swiss Alps -->
+      <article class="card destination-card" data-type="mountain" data-name="Swiss Alps" data-location="Switzerland">
+        <div class="card-img" style="background-image:url('https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/0a/fc/9d/55.jpg');">
+          <span class="badge">Mountains</span>
+        </div>
+        <div class="card-body">
+          <h3>Swiss Alps Discovery</h3>
+          <p>Ideal for nature lovers, honeymooners, and photographers.</p>
+          <div class="meta-row">
+            <span class="meta-pill">⏱ 7N/8D</span>
+            <span class="meta-pill">💰 ₹135k</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn small" href="Swiss Alps Discovery.html">View details</a>
+            <a class="btn ghost small" href="booking.html"
+              onclick="localStorage.setItem('selectedDestination','Swiss Alps Discovery')">
+              Book now
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dubai -->
+      <article class="card destination-card" data-type="city" data-name="Dubai" data-location="UAE">
+        <div class="card-img" style="background-image:url('https://images.squarespace-cdn.com/content/v1/5adf25b575f9ee4695083a1a/1696938574006-F27O0TN99ZISDE7IU0VX/image-asset.jpeg');">
+          <span class="badge">Luxury</span>
+        </div>
+        <div class="card-body">
+          <h3>Dubai Getaway</h3>
+          <p>Great for quick trips, luxury stays and shopping lovers.</p>
+          <div class="meta-row">
+            <span class="meta-pill">⏱ 3N/4D</span>
+            <span class="meta-pill">💰 ₹55k</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn small" href="dubai.html">View details</a>
+            <a class="btn ghost small" href="booking.html"
+              onclick="localStorage.setItem('selectedDestination','Dubai Getaway')">
+              Book now
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>

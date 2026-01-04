@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Us – TravelMate</title>
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="destinations.html">Destinations</a>
+    <a class="nav-link" href="Why us.html">Why Us</a>
+    <a class="nav-link" href="booking.html">Booking</a>
+  </nav>
+
+  <div class="header-actions">
+    <!-- Login link -->
+    <a id="loginLink" class="nav-link" href="Login page.html">Login</a>
+
+    <!-- User name + dropdown -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <div id="userName" class="nav-user-name"></div>
+      <div id="userDropdown" class="user-dropdown">
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <a class="btn" href="booking.html">Plan a trip</a>
+  </div>
+</header>
+
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-title">Why travel with TravelMate?</h1>
+      <p class="page-subtitle">We keep the magic and skip the mediocre.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="grid cols-3">
+        <div class="card padded">
+          <h3 class="card-title">Expertly Curated</h3>
+          <p class="card-text">
+            We vet every hotel, guide, and experience through local partners and traveler feedback.
+          </p>
+        </div>
+
+        <div class="card padded">
+          <h3 class="card-title">Flexible & Human</h3>
+          <p class="card-text">
+            Real people to tweak your trip—before and during travel. Plans change; we get it.
+          </p>
+        </div>
+
+        <div class="card padded">
+          <h3 class="card-title">Transparent Pricing</h3>
+          <p class="card-text">
+            No hidden fees. Clear inclusions. Great value across budgets.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid cols-3" style="margin-top:24px">
+        <div class="stat card padded">
+          <div class="stat-number">4.8★</div>
+          <div class="stat-label">Average rating</div>
+        </div>
+
+        <div class="stat card padded">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Happy travelers</div>
+        </div>
+
+        <div class="stat card padded">
+          <div class="stat-number">120+</div>
+          <div class="stat-label">Trusted partners</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<script src="./script.js"></script>
+
+
+
+
+</body>
+</html>

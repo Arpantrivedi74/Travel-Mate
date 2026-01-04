@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TravelMate – Find your next unforgettable escape</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <a class="brand" href="./index.html">✈️ TravelMate</a>
+
+  <nav class="site-nav">
+    <!-- Login link (shown when logged out) -->
+    <a id="loginLink" class="nav-link btn-ghost" href="./Login page.html">Login</a>
+
+    <!-- User info (shown when logged in) -->
+    <div id="navUser" class="nav-user" style="display:none;">
+      <span id="userName" class="nav-user-name"></span>
+      <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+    </div>
+
+    <a class="nav-link active" href="./index.html">Home</a>
+    <a class="nav-link" href="./destinations.html">Destinations</a>
+    <a class="nav-link" href="./why-us.html">Why Us</a>
+    <a class="nav-link btn-ghost" href="./booking.html">Booking</a>
+  </nav>
+
+  <a class="btn" href="./booking.html">Plan a trip</a>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <img
+    class="hero-img"
+    src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2000&auto=format&fit=crop"
+    alt="Travel"
+  />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="title">Find your next unforgettable escape</h1>
+    <p class="subtitle">
+      Curated tours, flexible plans, and human support—crafted by travelers, for travelers.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="./destinations.html">Explore Destinations</a>
+      <a class="btn btn-ghost" href="./booking.html">Quick Booking</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTINATIONS ================= -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Top Picks</h2>
+
+    <div class="grid cols-3">
+
+      <!-- Bali -->
+      <div class="card">
+        <img
+          src="https://plus.unsplash.com/premium_photo-1669317566483-d3327adeda10?w=900&auto=format&fit=crop&q=60"
+          alt="Bali"
+        />
+        <div class="card-body">
+          <h3 class="card-title">Bali, Indonesia</h3>
+          <p class="card-text">
+            Temple sunsets, rice paddies, and ocean coves in one island escape.
+          </p>
+          <div class="card-actions">
+            <a class="btn" href="./bali.html">View Details</a>
+            <a
+              class="btn btn-ghost"
+              href="./booking.html"
+              onclick="localStorage.setItem('selectedDestination','Bali, Indonesia')"
+            >
+              Book
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paris -->
+      <div class="card">
+        <img
+          src="https://plus.unsplash.com/premium_photo-1661919210043-fd847a58522d?w=900&auto=format&fit=crop&q=60"
+          alt="Paris"
+        />
+        <div class="card-body">
+          <h3 class="card-title">Paris, France</h3>
+          <p class="card-text">
+            Cafés, couture, and the City of Light—wander along the Seine.
+          </p>
+          <div class="card-actions">
+            <a class="btn" href="./paris.html">View Details</a>
+            <a
+              class="btn btn-ghost"
+              href="./booking.html"
+              onclick="localStorage.setItem('selectedDestination','Paris, France')"
+            >
+              Book
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Santorini -->
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=900&auto=format&fit=crop&q=60"
+          alt="Santorini"
+        />
+        <div class="card-body">
+          <h3 class="card-title">Santorini, Greece</h3>
+          <p class="card-text">
+            Whitewashed villages and legendary sunsets over the Aegean.
+          </p>
+          <div class="card-actions">
+            <a class="btn" href="./santorini.html">View Details</a>
+            <a
+              class="btn btn-ghost"
+              href="./booking.html"
+              onclick="localStorage.setItem('selectedDestination','Santorini, Greece')"
+            >
+              Book
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="section section-contrast">
+  <div class="container">
+    <h2 class="section-title">Why travel with TravelMate?</h2>
+
+    <div class="grid cols-3">
+      <div class="card padded">
+        <h3 class="card-title">Expertly Curated</h3>
+        <p class="card-text">
+          We vet every hotel, guide, and experience to keep the magic.
+        </p>
+      </div>
+
+      <div class="card padded">
+        <h3 class="card-title">Flexible & Human</h3>
+        <p class="card-text">
+          Real people to tweak your trip—before and during travel.
+        </p>
+      </div>
+
+      <div class="card padded">
+        <h3 class="card-title">Transparent Pricing</h3>
+        <p class="card-text">
+          No hidden fees. Clear inclusions. Great value across budgets.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  © <span id="year"></span> TravelMate. All rights reserved.
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="script.js"></script>
+
+</body>
+</html>
